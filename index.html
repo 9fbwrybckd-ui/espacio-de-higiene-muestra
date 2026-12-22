@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo · Espacio de Higiene · Baños portátiles en Santa Cruz</title>
+<meta name="description" content="Alquiler de baños portátiles en Santa Cruz y provincias.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#BFE9F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2329BFDA'/%3E%3Cpath d='M8 27V13l8-7 8 7v14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="f/AlfaSlabOne.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Slab;src:url(f/AlfaSlabOne.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Albert;src:url(f/AlbertSans.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--papel:#FCFCF6;--tinta:#0B3440;--celeste:#29BFDA;--naranja:#FC9250;--lado:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 Albert,system-ui,sans-serif;color:var(--tinta);background:var(--papel);overflow-x:clip}
+h1,h2,h3{font-family:Slab,Rockwell,Georgia,serif;font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(38px,6.4vw,84px)}img,video{display:block;max-width:100%}a{color:inherit}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;background:var(--naranja);color:var(--tinta);font-weight:800;text-decoration:none;border:0;border-radius:10px;cursor:pointer;transition:transform .15s}.btn:active{transform:scale(.96)}
+.demo{background:var(--naranja);text-align:center;font-size:14px;font-weight:700;padding:7px 16px}
+section{position:relative}.c{padding:clamp(76px,10vw,140px) var(--lado)}
+/* los techos de las cabinas separan los colores */
+.techo::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(20px,3vw,40px);z-index:3;background:var(--f);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V15L4 13 40 1 76 13 80 15V26z'/%3E%3C/svg%3E");-webkit-mask:var(--m) 0 100%/auto 100% repeat-x;mask:var(--m) 0 100%/auto 100% repeat-x}
+.techo{background:var(--f)}
+
+.inicio{height:calc(100svh - 35px);min-height:560px;overflow:hidden;color:#fff;background:#0d1c22;display:flex;flex-direction:column;padding:20px var(--lado) calc(26px + env(safe-area-inset-bottom))}
+.inicio picture,.inicio::before{position:absolute;inset:0;content:""}.inicio picture img{width:100%;height:100%;object-fit:cover;object-position:60% 100%;animation:acerca 14s cubic-bezier(.2,.6,.3,1) both}
+@keyframes acerca{from{transform:scale(1.12)}}
+.inicio::before{z-index:1;background:linear-gradient(#0b1d24d9,#0b1d2466 38%,#0b1d2400 55%,#0b1d24eb)}
+.inicio>:not(picture){z-index:2;position:relative}
+.cabecera{display:flex;justify-content:space-between;align-items:center}
+.cabecera img{width:clamp(146px,13vw,184px);height:auto;background:var(--papel);padding:9px 11px;border-radius:9px}
+.cabecera a{font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.inicio h1{font-size:clamp(42px,7vw,108px);max-width:11ch;margin-top:clamp(18px,3.4vh,44px)}
+.inicio .pie{margin-top:auto}.inicio .pie p{max-width:24em;margin-bottom:18px;font-size:clamp(17px,1.5vw,21px)}
+
+/* escena: a dónde fueron. avanza con el dedo */
+#escena{height:500vh;background:#0a0f14}
+.fijo{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
+.acto{position:absolute;inset:0;background:var(--k);visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
+.acto.on,.acto.ya{visibility:visible;clip-path:inset(0);transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.acto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acto::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#0a0f14e0 88%)}
+.acto div{position:absolute;z-index:2;left:var(--lado);right:72px;bottom:clamp(40px,8vh,90px)}
+.acto h3{font-size:clamp(42px,7.4vw,112px)}.acto p{margin-top:10px;font-size:clamp(17px,1.6vw,22px);max-width:23em}
+.puertas{position:absolute;z-index:4;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:14px}
+.puertas svg{width:28px;height:42px;overflow:visible}.puertas .h{fill:#ffffff30}.puertas .p{fill:#fff;transform-origin:4px 0;transition:transform .5s}.puertas .on .h{fill:var(--naranja)}.puertas .on .p{transform:skewY(16deg) scaleX(.36)}
+
+/* para qué */
+#fiestas{display:grid;grid-template-columns:1.15fr 1fr}#fiestas>div{padding:clamp(76px,9vw,130px) var(--lado)}#fiestas>img{width:100%;height:100%;object-fit:cover}
+.ayuda{margin-top:16px;max-width:30em}.lista button[aria-pressed=true] span{color:var(--naranja)}
+.pausa{position:absolute;z-index:5;top:16px;right:14px;min-height:44px;padding:8px 14px;border:2px solid #fff;border-radius:10px;background:#0a0f14a8;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+html{scroll-padding-bottom:100px}
+.lista{list-style:none;padding:0;margin-top:clamp(20px,3vw,40px)}
+.lista button{width:100%;text-align:left;background:none;border:0;border-top:3px solid var(--tinta);padding:clamp(10px,1.2vw,18px) 0;font:400 clamp(30px,5.4vw,72px)/1.1 Slab,serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:padding .25s,background .2s,color .2s}
+.lista li:last-child button{border-bottom:3px solid var(--tinta)}
+.lista button[aria-pressed=true]{background:var(--tinta);color:#fff;padding-left:18px;padding-right:18px}
+.lista span{font:700 16px/1.2 Albert;text-align:right}
+@media(hover:hover){.lista button:hover{padding-left:18px}}
+
+/* cuántos */
+.gente{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:clamp(22px,3vw,40px)}
+.gente button{min-height:clamp(64px,7vw,104px);border:3px solid var(--tinta);border-radius:12px;background:none;font:400 clamp(26px,3vw,44px)/1 Slab;cursor:pointer;transition:background .2s,color .2s}
+.gente button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.cuenta{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin-top:clamp(28px,4vw,52px)}
+.cuenta p{font:400 clamp(44px,8vw,112px)/1 Slab;min-width:4.4em;text-align:center;white-space:nowrap}
+.cuenta button{flex:none;width:clamp(56px,6vw,84px);aspect-ratio:1;border:0;border-radius:50%;background:var(--tinta);color:#fff;font:700 34px/1 Albert;cursor:pointer;transition:transform .15s}.cuenta button:active{transform:scale(.92)}.cuenta button:disabled{opacity:.35}
+.tip{margin-top:16px;font-size:18px}
+.cabinas{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:clamp(28px,4vw,52px);min-height:84px}
+.cabinas svg{width:clamp(40px,6.4vw,84px);height:auto;animation:brinca .4s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes brinca{from{transform:translateY(-34px) scale(.7);opacity:0}}
+.cabinas .mas{font:400 26px Slab;align-self:center}
+
+/* tiempo */
+.planes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:clamp(26px,3vw,44px) 0 0}
+.planes button{text-align:left;border:3px solid var(--tinta);border-radius:12px;background:none;padding:18px 18px 16px;cursor:pointer;display:grid;gap:4px;align-content:space-between;min-height:clamp(120px,14vw,190px);transition:background .2s,color .2s}
+.planes b{font:400 clamp(26px,3.3vw,50px)/1 Slab;white-space:nowrap}.planes button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.planes button[aria-pressed=true] small{color:var(--naranja)}.planes small{font-size:15px;font-weight:700}
+.letra{margin-top:26px;max-width:46em}
+
+.pueblo{color:#fff;display:grid;grid-template-columns:1fr minmax(0,.8fr);align-items:stretch;background:var(--f)}
+.pueblo div{padding:clamp(76px,9vw,140px) var(--lado);align-self:center}.pueblo p{margin:18px 0 26px;max-width:26em;font-size:19px}
+.pueblo video{width:100%;height:100%;max-height:900px;object-fit:cover}
+.suelto{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.suelto img{width:100%;height:min(88svh,780px);object-fit:cover;object-position:50% 62%}.suelto div{padding:clamp(56px,7vw,110px) var(--lado)}.suelto p{margin:18px 0 26px;max-width:26em}
+
+.pedir{color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+form{display:grid;gap:18px;margin-top:28px}form label{font-weight:700;display:grid;gap:6px}
+.error{color:#FFC59E;font-size:16px}.error:empty{display:none}form input[aria-invalid=true]{box-shadow:0 0 0 4px var(--naranja)}
+.vale dd label{text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:block;padding:11px 0 11px 24px;margin:-11px 0}
+form input{width:100%;min-height:54px;padding:10px 14px;border:0;border-radius:10px;background:#fff;color:var(--tinta);font-weight:600;appearance:none;-webkit-appearance:none}
+.vale{background:var(--papel);color:var(--tinta);padding:26px 24px;border-radius:4px;position:sticky;top:24px}
+.vale img{width:180px;height:auto;margin-bottom:18px}.vale dl div{display:flex;justify-content:space-between;gap:18px;border-top:2px solid var(--tinta);padding:11px 0}.vale dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere;min-width:0}
+.vale .total{border-width:4px}.vale .total dd{font:400 28px/1 Slab}.vale .btn{width:100%;margin-top:12px}.vale small{display:block;margin-top:12px;font-size:15px}
+.preg details{border-top:3px solid var(--tinta)}.preg details:last-child{border-bottom:3px solid var(--tinta)}
+summary{cursor:pointer;font:400 clamp(20px,2.2vw,28px)/1.2 Slab;padding:20px 40px 20px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:28px}details[open] summary::after{content:"–"}details p{padding:0 0 22px;max-width:38em}
+footer{background:var(--tinta);color:#fff;padding:52px var(--lado) calc(110px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
+footer img{width:220px;height:auto;background:var(--papel);padding:14px 16px;border-radius:12px}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{min-height:44px;display:flex;align-items:center}
+.barra{position:fixed;z-index:2147483647;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:620px;margin:auto;background:var(--tinta);color:#fff;border:2px solid #fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;transform:translateY(160%);visibility:hidden;transition:transform .3s,visibility 0s .3s;line-height:1.2}
+.barra.on{transform:none;visibility:visible;transition:transform .3s}.barra .btn{min-height:46px;padding:8px 20px}.barra b{display:block}.barra span{font-size:15px}
+
+@media(min-width:900px){
+ .inicio picture img{object-position:50% 50%}
+ .acto video{left:auto;right:0;width:min(56.25svh,46vw)}
+ .acto::after{display:none}.acto div{right:calc(min(56.25svh,46vw) + 60px);bottom:auto;top:50%;transform:translateY(-50%)}
+ .puertas{right:calc(min(56.25svh,46vw) + 22px)}
+}
+@media(max-width:899px) and (min-width:761px){.planes{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .gente{grid-template-columns:repeat(3,1fr)}.cuenta{justify-content:space-between}.cuenta{gap:8px}.cuenta p{min-width:0;font-size:clamp(28px,9.8vw,60px)}
+ .planes{grid-template-columns:1fr}.planes button{min-height:0;grid-template-columns:1fr auto;align-items:center}.planes small{grid-column:1/-1}
+ .pueblo,.suelto,.pedir{grid-template-columns:1fr}.pueblo div{padding-bottom:44px}.pueblo video{height:70svh}
+ #fiestas::before{display:none}#fiestas{grid-template-columns:1fr}#fiestas>img{height:52svh;order:-1}#fiestas>div{padding-top:48px}
+ .suelto img{height:60svh;order:-1}.vale{position:static}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="demo">Demo para Espacio de Higiene</p>
+<main>
+<section class="inicio">
+  <picture><source media="(min-width:900px)" srcset="img/pared-roja.webp"><img src="img/fila.webp" width="896" height="1195" alt="Tres baños portátiles blancos de Espacio de Higiene"></picture>
+  <header class="cabecera"><img src="img/logo.webp" width="763" height="301" alt="Espacio de Higiene, baños portátiles"><a href="tel:+59176626654">766 26654</a></header>
+  <h1>Baños limpios para tu evento</h1>
+  <div class="pie"><p>Te los llevamos con papel higiénico y mantenimiento incluidos. Bs 500 por día cada baño, más transporte.</p><a class="btn" href="#fiestas">Armar mi pedido</a></div>
+</section>
+
+<section id="escena" aria-label="Lugares donde estuvieron los baños">
+  <div class="fijo">
+    <div class="acto on" style="--k:#0a0f14"><video data-v muted loop playsinline preload="none" poster="video/fuegos.jpg" src="video/fuegos.mp4" aria-hidden="true"></video><div><h3>Saavedra, con fuegos artificiales</h3><p>La fiesta del pueblo siguió. El baño estaba al lado.</p></div></div>
+    <div class="acto" style="--k:#1d5a23"><video data-v muted loop playsinline preload="none" poster="video/girasoles.jpg" src="video/girasoles.mp4" aria-hidden="true"></video><div><h3>Agrovidas, entre girasoles</h3><p>En pleno campo, para el stand de Agroforte.</p></div></div>
+    <div class="acto" style="--k:#7a3420"><video data-v muted loop playsinline preload="none" poster="video/plaza.jpg" src="video/plaza.mp4" aria-hidden="true"></video><div><h3>Carnaval, bajo los árboles</h3><p>Un baño en la vereda y nadie busca dónde ir.</p></div></div>
+    <div class="acto" style="--k:#0f6f86"><video data-v muted playsinline preload="none" poster="video/dentro.jpg" src="video/dentro.mp4" aria-hidden="true"></video><div><h3>Abrís y está todo</h3><p>Inodoro, urinario, papel higiénico y ventilación. La puerta cierra con seguro.</p></div></div>
+    <button class="pausa" type="button">Pausar videos</button>
+    <div class="puertas" aria-hidden="true"><svg viewBox="0 0 28 42"><path class="h" d="M2 41V10L14 2l12 8v31z"/><path class="p" d="M4 40V12L14 5l10 7v28z"/></svg><svg viewBox="0 0 28 42"><path class="h" d="M2 41V10L14 2l12 8v31z"/><path class="p" d="M4 40V12L14 5l10 7v28z"/></svg><svg viewBox="0 0 28 42"><path class="h" d="M2 41V10L14 2l12 8v31z"/><path class="p" d="M4 40V12L14 5l10 7v28z"/></svg><svg viewBox="0 0 28 42"><path class="h" d="M2 41V10L14 2l12 8v31z"/><path class="p" d="M4 40V12L14 5l10 7v28z"/></svg></div>
+  </div>
+</section>
+
+<section class="techo" id="fiestas" style="--f:var(--naranja)">
+  <div><h2>¿Dónde lo ponemos?</h2>
+  <p class="ayuda">Tocá uno y te armamos una idea del pedido. Después la cambiás a tu gusto.</p>
+  <ul class="lista" id="lista"></ul></div>
+  <img src="img/campo.webp" width="981" height="939" loading="lazy" alt="Dos baños portátiles de Espacio de Higiene sobre el pasto">
+</section>
+
+<section class="c techo" id="cuantos" style="--f:var(--celeste)">
+  <h2>¿Cuántos van?</h2>
+  <div class="gente" id="gente" role="group" aria-label="Cantidad de personas"></div>
+  <div class="cuenta"><button type="button" id="menos" aria-label="Un baño menos">−</button><p id="nBan" aria-live="polite"></p><button type="button" id="mas" aria-label="Un baño más">+</button></div>
+  <p class="tip">Si dura toda la noche o hay trago, sumá uno.</p>
+  <div class="cabinas" id="cabinas" aria-hidden="true"></div>
+</section>
+
+<section class="c techo" id="tiempo" style="--f:var(--papel)">
+  <h2>¿Cuánto se quedan?</h2>
+  <div class="planes" id="planes" role="group" aria-label="Tiempo de alquiler"></div>
+  <p class="letra">Es el precio de cada baño, con mantenimiento y papel. El transporte va aparte, según el lugar. Otra limpieza, si querés sumarla, cuesta Bs 300.</p>
+</section>
+
+<section class="pueblo techo" style="--f:#1c4f94">
+  <button class="pausa" type="button">Pausar videos</button>
+  <div><h2>También vamos a tu pueblo</h2><p>Ferias, entradas y fiestas patronales en provincia. Si querés atender los baños vos y cobrar por uso, te los subalquilamos.</p><a class="btn" data-wa="Hola, quiero llevar sus baños portátiles a mi pueblo. ¿Cómo funciona?" href="#pedir">Preguntar por mi pueblo</a></div>
+  <video data-v muted loop playsinline preload="none" poster="video/baile.jpg" src="video/baile.mp4" aria-label="Gente bailando con tambores y banderas en una fiesta al aire libre"></video>
+</section>
+
+<section class="suelto">
+  <div><h2>¿Mucha fila? Sumá un urinario</h2><p>Ocupa poco y alivia los baños cuando hay mucha gente. Preguntá si está libre para tu fecha.</p><a class="btn" data-wa="Hola, quiero preguntar por el urinario portátil para mi evento." href="#pedir">Preguntar por el urinario</a></div>
+  <img src="img/urinario-solo.webp" width="896" height="1195" loading="lazy" alt="Urinario portátil con el logo de Espacio de Higiene">
+</section>
+
+<section class="c techo pedir" id="pedir" style="--f:var(--tinta)">
+  <div><h2>¿Te los llevamos?</h2>
+  <form id="form" novalidate>
+    <label>¿Para qué fecha?<input id="fecha" type="date" required aria-describedby="e-fecha"><span class="error" id="e-fecha"></span></label>
+    <label>Dirección<input id="dir" autocomplete="street-address" placeholder="Barrio, calle o pueblo" required maxlength="140" aria-describedby="e-dir"><span class="error" id="e-dir"></span></label>
+    <label>Tu nombre<input id="nom" autocomplete="name" required maxlength="60" aria-describedby="e-nom"><span class="error" id="e-nom"></span></label>
+    <label>Tu celular<input id="cel" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 ]{7,16}" title="Solo números, por ejemplo 70000000" aria-describedby="e-cel"><span class="error" id="e-cel"></span></label>
+  </form></div>
+  <div class="vale"><img src="img/logo.webp" width="763" height="301" loading="lazy" alt=""><dl id="vale"></dl><button class="btn" form="form">Pedir por WhatsApp</button><small>Se abre WhatsApp con todo escrito y vos lo mandás. Reservás con la mitad y pagás el resto cuando te los entregamos, con contrato.</small></div>
+</section>
+
+<section class="c preg">
+  <details><summary>¿Cómo calculan cuántos baños necesito?</summary><p>Es una referencia: un baño cada 33 personas. Si la fiesta dura toda la noche o hay trago, conviene sumar. La cantidad final la vemos juntos por WhatsApp.</p></details>
+  <details><summary>¿Qué necesita el lugar?</summary><p>Terreno plano y firme, y que el vehículo pueda llegar cerca de donde van los baños.</p></details>
+  <details><summary>¿Y si se daña algo?</summary><p>Firmamos un contrato al entregar. Los daños durante el alquiler corren por tu cuenta.</p></details>
+</section>
+</main>
+<footer>
+  <img src="img/logo.webp" width="763" height="301" loading="lazy" alt="Espacio de Higiene">
+  <nav aria-label="Contacto y redes">
+    <a href="tel:+59176626654">766 26654</a>
+    <a href="https://www.tiktok.com/@espaciodehigiene.vs5" rel="noopener">TikTok</a>
+    <a href="https://www.instagram.com/espaciodehigiene.vs5" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/people/Espacio-de-Higiene-vs5/61582117013656/" rel="noopener">Facebook</a>
+  </nav>
+</footer>
+<div class="barra" id="barra"><p><b id="b1"></b><span id="b2"></span></p><a class="btn" href="#pedir">Pedir</a></div>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],WA="59176626654",QUIETO=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const wa=t=>location.href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,miles=n=>String(n).replace(/\B(?=(\d{3})+$)/g,".");
+/* cada lugar deja el pedido encaminado: personas y plan */
+const GENTE=[30,50,100,200,300,500],LUGARES={"Casamiento":[200,0],"Quince años":[100,0],"Feria":[300,0],"Fiesta de pueblo":[500,0],"Obra":[30,3],"Campo":[50,1]},PLANES=[["1 día",500,"Bs 500 por día"],["1 semana",1500,"Sale Bs 214 por día"],["1 quincena",2000,"Sale Bs 133 por día"],["1 mes",3400,"Sale Bs 113 por día"]];
+let lugar="",plan=0,gente=100,n;
+/* un baño cada 33 personas */
+const banos=p=>Math.ceil(p*3/100);n=banos(gente);
+console.assert(GENTE.map(banos).join()==="1,2,3,6,9,15");
+const cuantos=()=>n===1?"1 baño":n+" baños",esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+$("#lista").innerHTML=Object.keys(LUGARES).map(l=>`<li><button type="button" data-l="${l}">${l}<span></span></button></li>`).join("");
+$("#planes").innerHTML=PLANES.map(([a,b,c],i)=>`<button type="button" data-p="${i}"><span>${a}</span><b>Bs ${miles(b)}</b><small>${c}</small></button>`).join("");
+$("#gente").innerHTML=GENTE.map(p=>`<button type="button" data-g="${p}" aria-label="${p} personas">${p}</button>`).join("");
+const CAB='<svg viewBox="0 0 40 62"><path fill="#1C7FC0" d="M0 13L20 0l20 13v4H0z"/><path fill="#fff" d="M3 14L20 4l17 10v45H3z"/><path fill="none" stroke="#0B3440" stroke-width="1.6" d="M8 56V18l12-7 12 7v38z"/><path fill="#FC9250" d="M27 35h4v6h-4z"/></svg>';
+function pintar(){
+  $("#nBan").textContent=cuantos();$("#menos").disabled=n<2;$("#mas").disabled=n>98;
+  $$("[data-g]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.g===gente));
+  const caja=$("#cabinas"),ver=Math.min(n,24);caja.querySelector(".mas")?.remove();
+  while(caja.children.length>ver)caja.lastChild.remove();
+  for(let i=caja.children.length,j=0;i<ver;i++,j++){caja.insertAdjacentHTML("beforeend",CAB);caja.lastChild.style.animationDelay=j*45+"ms"}
+  if(n>ver)caja.insertAdjacentHTML("beforeend",`<span class="mas">y ${n-ver} más</span>`);
+  $$("[data-l]").forEach(b=>{const on=b.dataset.l===lugar;b.setAttribute("aria-pressed",on);b.lastChild.textContent=on?cuantos()+", "+PLANES[plan][0]:""});
+  $$("[data-p]").forEach((b,i)=>b.setAttribute("aria-pressed",i===plan));
+  const total="Bs "+miles(n*PLANES[plan][1]);
+  $("#b1").textContent=`${cuantos()}, ${PLANES[plan][0]}`;$("#b2").textContent=total+" más transporte";
+  const f=$("#fecha").value.split("-").reverse().join("/");
+  $("#vale").innerHTML=[["Para",lugar||"Tu evento"],["Baños",n],["Tiempo",PLANES[plan][0]],["Fecha",f||["fecha","Elegir fecha"]],["Lugar",$("#dir").value.trim()||["dir","Poner dirección"]],["Total",total]].map(([a,b],i)=>`<div${i===5?' class="total"':""}><dt>${a}</dt><dd>${Array.isArray(b)?`<label for="${b[0]}">${b[1]}</label>`:esc(String(b))}</dd></div>`).join("");
+}
+$("#lista").onclick=e=>{const b=e.target.closest("[data-l]");if(b){lugar=lugar===b.dataset.l?"":b.dataset.l;if(lugar){[gente,plan]=LUGARES[lugar];n=banos(gente)}pintar()}};
+$("#planes").onclick=e=>{const b=e.target.closest("[data-p]");if(b){plan=+b.dataset.p;pintar()}};
+$("#gente").onclick=e=>{const b=e.target.closest("[data-g]");if(b){gente=+b.dataset.g;n=banos(gente);pintar()}};
+$("#menos").onclick=()=>{n--;pintar()};$("#mas").onclick=()=>{n++;pintar()};$("#form").addEventListener("input",pintar);
+
+/* escena y videos */
+const E=$("#escena"),actos=$$(".acto"),puertas=$$(".puertas svg");let act=-1,pausa=QUIETO;
+const mueve=(v,si)=>{v.dataset.ve=si?1:"";si&&!pausa?v.play().catch(()=>{}):v.pause()};
+const rotulo=()=>$$(".pausa").forEach(b=>b.textContent=pausa?"Ver videos":"Pausar videos");rotulo();
+$$(".pausa").forEach(b=>b.onclick=()=>{pausa=!pausa;rotulo();$$("[data-v]").forEach(v=>mueve(v,!!v.dataset.ve))});
+function avanza(){
+  const r=E.getBoundingClientRect(),dentro=r.top<innerHeight&&r.bottom>0,i=dentro?Math.max(0,Math.min(3,Math.floor(-r.top/(r.height-innerHeight)*4))):-1;
+  if(i===act)return;act=i;if(i<0)return actos.forEach(a=>mueve(a.querySelector("video"),false));
+  actos.forEach((a,k)=>{a.classList.toggle("on",k===i);a.classList.toggle("ya",k<i);const v=a.querySelector("video");if(k===i&&!v.loop)v.currentTime=0;mueve(v,k===i)});
+  puertas.forEach((p,k)=>p.classList.toggle("on",k<=i));
+}
+new IntersectionObserver(es=>es.forEach(e=>mueve(e.target,e.isIntersecting))).observe($(".pueblo video"));
+function barra(){const y=innerHeight*.6;$("#barra").classList.toggle("on",$("#cuantos").getBoundingClientRect().top<y&&$("#pedir").getBoundingClientRect().top>y)}
+const baja=()=>{avanza();barra()};addEventListener("scroll",baja,{passive:true});addEventListener("resize",baja);
+
+$$("[data-wa]").forEach(a=>a.onclick=e=>{e.preventDefault();wa(a.dataset.wa)});
+$("#fecha").min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const FALTA={fecha:"Elegí la fecha de tu evento.",dir:"Poné el barrio, la calle o el pueblo.",nom:"Poné tu nombre.",cel:"Poné un celular, solo números. Por ejemplo 70000000."};
+function revisa(i){const x=$("#"+i),mal=!x.checkValidity()||!x.value.trim();x.setAttribute("aria-invalid",mal);$("#e-"+i).textContent=!mal?"":x.validity.rangeUnderflow?"Esa fecha ya pasó, elegí otra.":FALTA[i];return !mal}
+$("#form").addEventListener("focusout",e=>{if(e.target.value)revisa(e.target.id)});
+$("#form").addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true")revisa(e.target.id)});
+$("#form").onsubmit=e=>{
+  e.preventDefault();const mal=Object.keys(FALTA).filter(i=>!revisa(i));if(mal.length)return $("#"+mal[0]).focus();const v=i=>$(i).value.trim();
+  wa(`Hola, quiero cotizar ${n===1?"1 baño portátil":n+" baños portátiles"}.\n\n${lugar?`Para: ${lugar}\n`:""}Fecha: ${v("#fecha").split("-").reverse().join("/")}\nTiempo: ${PLANES[plan][0]}\nDirección: ${v("#dir")}\nNombre: ${v("#nom")}\nCelular: ${v("#cel")}`);
+};
+pintar();baja();
+</script>
+</body>
+</html>
